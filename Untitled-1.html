@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Révision Générale Web</title>
+
+    <style>
+      /* --- 2. CSS (Styling & Flexbox) --- */
+
+      body {
+        font-family: Arial, sans-serif; /* Font-family */
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4; /* Background-color */
+      }
+
+      /* Header & Nav */
+      header {
+        background-color: #333;
+        color: white; /* Color */
+        padding: 15px; /* Padding */
+        text-align: center; /* Text-align */
+      }
+
+      nav ul {
+        list-style-type: none;
+        padding: 0;
+        display: flex; /* Flexbox: Display Flex */
+        justify-content: center; /* Justify-content: center (Horizontal) */
+        gap: 20px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        /* Pseudo-class :hover */
+        color: #ff9800; /* Yetbaddel ki t7ott el souris */
+      }
+
+      /* Layout Principal avec Flexbox */
+      .container {
+        display: flex; /* Flexbox pour mettre aside à côté de main */
+        flex-direction: row; /* Flex-direction */
+        max-width: 1200px;
+        margin: 20px auto; /* Margin auto pour centrer */
+        padding: 10px;
+      }
+
+      main {
+        flex: 3; /* Main ya5odh 3/4 l'espace */
+        background-color: white;
+        padding: 20px;
+        margin-right: 20px;
+        border: 1px solid #ddd;
+      }
+
+      aside {
+        /* El Sidebar */
+        flex: 1; /* Aside ya5odh 1/4 l'espace */
+        background-color: #e9e9e9;
+        padding: 20px;
+        border-left: 5px solid #333;
+      }
+
+      /* Styles Spécifiques */
+      .boite-couleur {
+        width: 100%;
+        height: 100px;
+        border: 2px solid black;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Align-items: center (Vertical) */
+        font-weight: bold;
+        background-color: lightgray;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+      }
+
+      .resultat-box {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px dashed blue;
+        color: blue;
+        font-weight: bold;
+      }
+
+      footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        position: relative; /* Position */
+        bottom: 0;
+        width: 100%;
+      }
+
+      button {
+        padding: 8px 15px;
+        cursor: pointer;
+        margin: 5px 0;
+      }
+      button:active {
+        /* Pseudo-class :active */
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Révision Examen Web</h1>
+      <nav>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Cours</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <main>
+        <section>
+          <h2>Partie 1: JavaScript & DOM</h2>
+          <article>
+            <h3>Changement de Couleur (Style)</h3>
+            <div id="maBoite" class="boite-couleur">Boîte Magique</div>
+            <button onclick="changerCouleur('red')">Rouge</button>
+            <button onclick="changerCouleur('green')">Vert</button>
+            <button onclick="changerCouleur('blue')">Bleu</button>
+          </article>
+
+          <hr />
+
+          <article>
+            <h3>Formulaire & Logique (Calcul + Checkbox)</h3>
+            <form onsubmit="return false;">
+              <label>Nombre 1:</label>
+              <input
+                type="text"
+                id="val1"
+                placeholder="Entrer un nombre"
+              /><br /><br />
+
+              <label>Nombre 2:</label>
+              <input
+                type="number"
+                id="val2"
+                placeholder="Entrer un nombre"
+              /><br /><br />
+
+              <label>
+                <input type="checkbox" id="checkVerif" /> Je suis sûr (Cocher
+                pour calculer) </label
+              ><br /><br />
+
+              <button onclick="faireCalcul()">Calculer la Somme</button>
+              <button onclick="testHasard()">
+                Nombre Hasard (Math.random)
+              </button>
+            </form>
+
+            <div id="zoneResultat" class="resultat-box">
+              Le résultat s'affichera ici...
+            </div>
+          </article>
+        </section>
+
+        <hr />
+
+        <section>
+          <h2>Partie 2: Tableau (Rowspan/Colspan)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th
+                  colspan="3"
+                  style="background-color: #ccc; text-align: center"
+                >
+                  Emploi du Temps
+                </th>
+              </tr>
+              <tr>
+                <th>Jour</th>
+                <th>Matière</th>
+                <th>Salle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">Lundi</td>
+                <td>Développement Web</td>
+                <td>S12</td>
+              </tr>
+              <tr>
+                <td>Base de Données</td>
+                <td>S14</td>
+              </tr>
+              <tr>
+                <td>Mardi</td>
+                <td>Anglais</td>
+                <td>A1</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <aside>
+        <h3>Listes HTML</h3>
+        <h4>Liste Non-ordonnée (ul)</h4>
+        <ul>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+        </ul>
+
+        <h4>Liste Ordonnée (ol)</h4>
+        <ol>
+          <li>Analyse</li>
+          <li>Design</li>
+          <li>Code</li>
+        </ol>
+
+        <hr />
+        <h3>Boîtes de Dialogue</h3>
+        <button onclick="testDialogues()">Tester Alert/Prompt</button>
+      </aside>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 - Révision Examen.</p>
+    </footer>
+
+    <script>
+      // --- Variables et Manipulation DOM ---
+
+      // Fonction pour changer couleur (Style)
+      function changerCouleur(couleur) {
+        let boite = document.getElementById("maBoite"); // getElementById
+        boite.style.backgroundColor = couleur; // .style.property
+        boite.style.color = "white";
+        boite.innerHTML = "Couleur: " + couleur; // .innerHTML (Modifie contenu)
+      }
+
+      // Fonction Calcul et Logique (parseInt, if/else, isNaN, Checkbox)
+      function faireCalcul() {
+        // 1. Récupérer les valeurs (.value)
+        let v1 = document.getElementById("val1").value;
+        let v2 = document.getElementById("val2").value;
+        let caseCoche = document.getElementById("checkVerif"); // Checkbox
+
+        // 2. Conversion (parseInt / parseFloat)
+        let x = parseInt(v1);
+        let y = parseInt(v2);
+
+        let affichage = document.getElementById("zoneResultat");
+
+        // 3. Logique (If / Else / isNaN / Checked)
+        if (!caseCoche.checked) {
+          alert("Veuillez cocher la case 'Je suis sûr' !");
+          return; // On arrête la fonction ici
+        }
+
+        if (isNaN(x) || isNaN(y)) {
+          // isNaN: Test si c'est pas un nombre
+          affichage.innerHTML =
+            "Erreur : Veuillez entrer des nombres valides !";
+          affichage.style.color = "red";
+        } else {
+          let somme = x + y;
+          affichage.innerHTML = "La somme est : " + somme;
+          affichage.style.color = "green";
+        }
+      }
+
+      // Fonction Math.random()
+      function testHasard() {
+        let aleatoire = Math.random() * 100; // Nombre entre 0 et 99
+        let entier = Math.floor(aleatoire); // Enlever les virgules
+        alert("Nombre aléatoire : " + entier);
+      }
+
+      // Fonction Boîtes de dialogue (Prompt, Confirm, Alert)
+      function testDialogues() {
+        let nom = prompt("C'est quoi ton nom ?"); // Prompt (Saisie)
+
+        if (nom != null && nom != "") {
+          let reponse = confirm(
+            "Bonjour " + nom + ", tu es prêt pour l'exam ?"
+          ); // Confirm (Oui/Non)
+
+          if (reponse == true) {
+            alert("Super ! Bonne chance !"); // Alert (Message)
+          } else {
+            alert("Allez, courage ! Il faut réviser.");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
